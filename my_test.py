@@ -23,7 +23,12 @@ def test_non_integer_in_list():
         max_even_squared([1, 3, 'apple'])
         assert False, "Expected an exception, but none were raised"
     except TypeError as e:
-        assert "not an integer" in str(e)
-        
+        assert "only integers are allowed" in str(e)
+
 def test_empty_list():
-    assert max_even_squared([])
+    try:
+        max_even_squared([])
+        assert False, "Expected an exception, but none were raised"
+    except ValueError as e:
+        assert "no even numbers found" in str(e)
+
