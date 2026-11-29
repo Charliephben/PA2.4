@@ -17,3 +17,4 @@ def max_even_squared(nums):
         raise ValueError("no even numbers found")
     
     return max_num ** 2
+
